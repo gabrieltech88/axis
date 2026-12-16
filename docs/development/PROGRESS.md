@@ -15,6 +15,7 @@
 | AX-FOUND-005 | [#8](https://github.com/gabrieltech88/axis/issues/8) | Estruturar testes automatizados | Pendente | AX-002, testes da fundação |
 | AX-FOUND-006 | [#9](https://github.com/gabrieltech88/axis/issues/9) | CI e validação de PRs | Pendente | AX-001, CI inicial |
 | AX-FOUND-007 | [#10](https://github.com/gabrieltech88/axis/issues/10) | Validar fundação técnica | Pendente | AX-002, aceite da fundação |
+| AX-SETUP-004 | [#12](https://github.com/gabrieltech88/axis/issues/12) | Criar template de Pull Request | Pronta para revisão ([relatório](reports/AX-SETUP-004.md)) | AX-001, rastreabilidade de PRs |
 
 As correspondências são por escopo. AX-003 a AX-009 continuam registrados no plano inicial, sem equivalentes nas issues #1 a #10.
 
