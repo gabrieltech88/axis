@@ -6,7 +6,7 @@
 | ID | Issue | Entrega | Estado | Correspondência com o plano inicial |
 |---|---|---|---|---|
 | AX-SETUP-001 | [#1](https://github.com/gabrieltech88/axis/issues/1) | Fluxo obrigatório de Git Worktrees | Pronta para revisão ([relatório](reports/AX-SETUP-001.md)) | AX-001, instruções dos agentes |
-| AX-SETUP-002 | [#2](https://github.com/gabrieltech88/axis/issues/2) | Validar ambiente local, skills e MCPs | Pendente | AX-000 e parte de AX-001, ferramentas e instruções |
+| AX-SETUP-002 | [#2](https://github.com/gabrieltech88/axis/issues/2) | Validar ambiente local, skills e MCPs | Pronta para revisão ([relatório](reports/AX-SETUP-002.md)) | AX-000 e parte de AX-001, ferramentas e instruções |
 | AX-SETUP-003 | [#3](https://github.com/gabrieltech88/axis/issues/3) | Configurar branches e proteções | Pendente | AX-001, branches e proteções |
 | AX-FOUND-001 | [#4](https://github.com/gabrieltech88/axis/issues/4) | Fundação .NET | Pendente | AX-002, backend |
 | AX-FOUND-002 | [#5](https://github.com/gabrieltech88/axis/issues/5) | Fundação React | Pendente | AX-002, frontend |
