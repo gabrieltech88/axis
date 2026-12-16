@@ -114,3 +114,11 @@ Aguardando revisão humana. Nenhuma instalação ou atualização de ferramentas
 - O Playwright MCP configurado no CLI teve timeout de handshake de 30 s no mesmo processo que validou o Context7. A chamada real pelo Playwright MCP exposto nesta sessão passou. O handshake em um novo processo CLI após a troca de Node ficou sem confirmação.
 - O teste do Context7 usou o acesso anônimo disponível no endpoint oficial. O fluxo OAuth poderá ser necessário se o serviço passar a exigir autenticação para o uso pretendido.
 - Aguardando revisão humana. Não houve commit, push, merge, fechamento da issue ou remoção de worktree.
+
+## Rodada 3 — 16/12/2026
+
+- Revisão final da issue [#2](https://github.com/gabrieltech88/axis/issues/2). Branch `feature/AX-SETUP-002-validar-ambiente` na mesma worktree exclusiva.
+- Base atualizada para `origin/dev` em `3f23e0f3ce57cfb5c2ab6530febacf3964806039`, com o PR #13 da AX-SETUP-004 integrado. O rebase terminou sem conflito. O diff de `PROGRESS.md` altera apenas a linha da AX-SETUP-002. Todas as outras linhas foram comparadas com a nova base.
+- Executada uma última tentativa em um novo processo `codex exec --ephemeral --sandbox read-only --json -`, com `features.plugins=false`, `mcp_servers.playwright.startup_timeout_sec=30` e npm offline, sem alteração na configuração global. O handshake do Playwright expirou após 30 s e a ferramenta `browser_evaluate` ficou indisponível nesse processo. Na sessão do agente, a mesma ferramenta havia retornado o texto esperado do HTML sintético na rodada 2.
+- A limitação do CLI separado permanece. A issue pede verificar o Playwright em execução real quando possível, e o teste positivo na sessão satisfaz esse critério. Os resultados da rodada 2 para Context7, Node, Docker, GitHub e skills seguem registrados.
+- A revisão conferiu o diff contra a base atualizada e o template de PR integrado. A entrega permanece **pronta para revisão humana**.
