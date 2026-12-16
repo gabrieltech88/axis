@@ -1,0 +1,17 @@
+# Local secrets / artifacts
+.env
+.env.*
+!.env.example
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/coverage/
+**/TestResults/
+**/playwright-report/
+**/test-results/
+.vs/
+*.user
+*.suo
+CLAUDE.local.md
+.DS_Store

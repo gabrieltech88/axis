@@ -1,0 +1,4 @@
+# Axis — Visão do produto
+Plataforma de gestão de redes neutras FTTH. Primeira validação planejada na Rapid Fibra; comercialização após validação. Três ambientes: Axis Admin, Provedor Neutro e Cliente Neutro. Uma empresa pode exercer ambos os papéis e contratar várias detentoras. A responsabilidade física da detentora termina na CTO inclusive; drop, ONU, instalação e manutenção depois da CTO ficam com o parceiro. O provisionamento lógico é mediado pelo Axis.
+
+Quatro ofertas: acesso convencional, acesso + link dedicado, acesso + autenticação gerenciada, acesso + ambos. Acesso por demanda ou lote; setup opcional apenas na ativação; regras financeiras ainda abertas. Receita do software: mensalidade fixa + tarifa por porta por faixa. Litex é o gateway escolhido; split a validar. IXC é a primeira integração ERP prevista após núcleo próprio. Sem módulo de ordens de serviço. A metodologia agêntica é interna e não integra a proposta comercial de aprovação.
