@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/" />
-  <Folder Name="/src/backend/">
-    <Project Path="src/backend/Axis.Agent/Axis.Agent.csproj" />
-    <Project Path="src/backend/Axis.Api/Axis.Api.csproj" />
-    <Project Path="src/backend/Axis.Worker/Axis.Worker.csproj" />
-  </Folder>
-</Solution>
