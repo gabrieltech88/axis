@@ -1,0 +1,9 @@
+@Axis.Api_HostAddress = http://localhost:8080
+
+### Health Check
+GET {{Axis.Api_HostAddress}}/health
+Accept: text/plain
+
+### OpenAPI
+GET {{Axis.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
