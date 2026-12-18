@@ -3,6 +3,10 @@
   <Folder Name="/src/backend/">
     <Project Path="src/backend/Axis.Agent/Axis.Agent.csproj" />
     <Project Path="src/backend/Axis.Api/Axis.Api.csproj" />
+    <Project Path="src/backend/Axis.Persistence/Axis.Persistence.csproj" />
     <Project Path="src/backend/Axis.Worker/Axis.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Axis.Persistence.Tests/Axis.Persistence.Tests.csproj" />
   </Folder>
 </Solution>

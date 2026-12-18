@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-report:
+    name: PR report
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test report validator
+        run: python3 .github/scripts/test_validate_pr_report.py
+      - name: Require the task report
+        env:
+          PR_BODY: ${{ github.event.pull_request.body || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 .github/scripts/validate_pr_report.py
+
+  dotnet:
+    name: .NET
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Axis.slnx
+      - run: dotnet build Axis.slnx --configuration Release --no-restore
+      - run: dotnet test Axis.slnx --configuration Release --no-build --no-restore
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  compose:
+    name: Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_ENV_FILES: .env.example
+      COMPOSE_PROJECT_NAME: axis-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - run: docker compose up --no-build --wait --wait-timeout 120
+      - name: Smoke test through Nginx
+        shell: bash
+        run: |
+          test "$(curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/health)" = Healthy
+          for route in / /admin /provider /partner; do
+            curl --fail --silent --show-error --max-time 10 "http://127.0.0.1:8080$route" | grep '<div id="root"></div>'
+          done
+      - name: Collect Compose diagnostics
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color
+      - name: Remove disposable Compose stack
+        if: always()
+        run: docker compose down --volumes

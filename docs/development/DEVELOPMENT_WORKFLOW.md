@@ -26,4 +26,4 @@ Estados: pendente, em andamento, pronta para revisão, parcial, bloqueada, aprov
 A resposta final do agente deve incluir resumo, arquivos e motivos, decisões, resultados de verificações, critérios atendidos/não atendidos, riscos, pendências e caminho do relatório persistido (se autorizado).
 
 ## GitHub
-Cada issue deverá identificar escopo, fora de escopo, dependências, critérios de aceite e validações. Quando houver PR, use `.github/PULL_REQUEST_TEMPLATE.md`, incluindo a referência da issue e o relatório. Não encerre issues, publique comentários, faça push ou merge sem autorização humana. O relatório é requisito do fluxo; a imposição automática no CI depende de configuração posterior.
+Cada issue deverá identificar escopo, fora de escopo, dependências, critérios de aceite e validações. Quando houver PR, use `.github/PULL_REQUEST_TEMPLATE.md`, incluindo a referência da issue e o relatório. Não encerre issues, publique comentários, faça push ou merge sem autorização humana. O relatório é requisito do fluxo. Veja [CI e validação de Pull Requests](CI.md) para a validação automática e a configuração dos checks após a publicação.
