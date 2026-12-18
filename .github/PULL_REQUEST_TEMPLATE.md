@@ -1,4 +1,5 @@
 ## Contexto da tarefa
+<!-- Para um PR com várias tarefas, repita a linha Task ID para cada tarefa e liste todos os relatórios abaixo. Para usar GH-<número>, omita Task ID e preencha Issue. -->
 - Task ID: `AX-...`
 - Issue: #N (link para a issue)
 - Estado: <pendente, em andamento, pronta para revisão, parcial ou bloqueada>

@@ -1,13 +1,16 @@
-# Axis — Bootstrap documental
-Base inicial de planejamento e instruções para agentes; não é ainda uma aplicação executável. Copie os arquivos para a raiz do repositório privado do Axis depois de confirmar o destino. Não sobrescreva arquivos existentes sem revisar o diff.
+# Axis
 
-## Fontes atuais
-- `docs/requirements/PRODUCT.md`, `REQUIREMENTS.md`, `MVP.md` — visão, regras e escopo.
-- `docs/architecture/ARCHITECTURE.md`, `STACK.md` — arquitetura e tecnologias.
-- `docs/design-system/DESIGN_SYSTEM.md` — marca e referências.
-- `docs/development/AGENT_SETUP.md`, `DEVELOPMENT_WORKFLOW.md`, `CODING_STANDARDS.md`, `PROGRESS.md` — preparação e execução.
-- `AGENTS.md`, `CLAUDE.md`, `.agents/skills/` — instruções agênticas.
-- `docs/history/` — registros originais do Vyntra, apenas para consulta histórica.
+Plataforma de gestão de redes neutras FTTH. O repositório contém a SPA React dos três portais, a API e o Worker .NET, e a fundação local PostgreSQL/PostGIS.
 
-## Início
-Primeiro execute AX-000 (ver AGENT_SETUP.md). Este pacote não cria repo remoto, projetos .NET/React, Docker Compose nem pipeline. Esses serão incrementos rastreáveis depois da confirmação do ambiente. O projeto permanece sem autorização de uso de produção enquanto a aprovação interna estiver pendente.
+## Desenvolvimento local
+
+Instale o SDK .NET indicado em `global.json`, Node.js 24.24.0 com npm e Docker Engine com Compose v2 ou superior.
+
+Veja [Docker Compose local](docs/development/DOCKER.md) para subir a fundação central e [PostgreSQL/PostGIS](docs/development/DATABASE.md) para configuração e migrations explícitas. Os comandos de cada aplicação também estão documentados em seus READMEs:
+
+- [Backend .NET](src/backend/README.md)
+- [Frontend React](src/frontend/README.md)
+- [Arquitetura](docs/architecture/ARCHITECTURE.md) e [stack](docs/architecture/STACK.md)
+- [Progresso](docs/development/PROGRESS.md)
+
+O Axis Agent é executado separadamente na rede privada da detentora. Não conecte ambientes locais a sistemas ou dados de produção sem autorização expressa.

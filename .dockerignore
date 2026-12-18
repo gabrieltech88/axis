@@ -1,0 +1,12 @@
+.git
+.env*
+**/__pycache__
+.playwright-mcp
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/coverage
+**/TestResults
+**/test-results
+**/playwright-report

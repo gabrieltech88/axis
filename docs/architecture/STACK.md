@@ -9,4 +9,4 @@
 | Testes | xUnit, Testcontainers, Vitest, Playwright |
 | DevOps | Linux, Docker Compose, Nginx, GitHub Actions, Git Worktree |
 
-Escolher versões compatíveis e fixá-las no momento do bootstrap; não instalar tudo antecipadamente. Pendentes: gerenciador JS, provedor de mapas/geocodificação, parser KML/KMZ, mecanismo de sessão, MediatR, DbContexts, protocolo do Agent e armazenamento de anexos. Não adotar dependências extras sem justificativa.
+Escolher versões compatíveis e fixá-las no momento do bootstrap; não instalar tudo antecipadamente. EF Core/Npgsql/NetTopologySuite usam um `AxisDbContext` central; versões de pacotes ficam fixadas nos projetos. Pendentes: gerenciador JS, provedor de mapas/geocodificação, parser KML/KMZ, mecanismo de sessão, MediatR, protocolo do Agent e armazenamento de anexos. Não adotar dependências extras sem justificativa.

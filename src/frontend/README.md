@@ -50,10 +50,13 @@ O seletor não autentica usuários nem concede permissões. As rotas não consti
 npm run lint
 npm run typecheck
 npm run build
+npm run test
+npx playwright install chromium
+npm run test:e2e
 npm run preview
 ```
 
-`lint` verifica o código com ESLint; `typecheck` executa `tsc -b`; `build` verifica tipos e gera o bundle em `dist/`; `preview` permite inspecionar o bundle localmente, não é servidor de produção. Os testes automatizados serão estruturados na AX-FOUND-005.
+`lint` verifica o código com ESLint; `typecheck` executa `tsc -b`; `build` verifica tipos e gera o bundle em `dist/`; `test` executa Vitest/jsdom; `test:e2e` usa Playwright Chromium para smoke tests das rotas e navegação. `preview` permite inspecionar o bundle localmente, não é servidor de produção. Os comandos detalhados estão em [Testes automatizados](../../docs/development/TESTING.md).
 
 ## Organização
 

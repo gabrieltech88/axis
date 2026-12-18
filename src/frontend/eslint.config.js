@@ -19,4 +19,10 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['playwright.config.ts', 'vitest.config.ts', 'tests/e2e/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ])

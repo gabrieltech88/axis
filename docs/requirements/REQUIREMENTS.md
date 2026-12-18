@@ -284,7 +284,8 @@ Cada Reserva pertence ao ClienteNeutro e relaciona CTO/porta e vínculo comercia
 - [D] Nove módulos operacionais: Administration, Identity, Companies, Infrastructure, Catalog, Reservations, Provisioning, Occurrences, Notifications. Billing, Integrations e Network Intelligence são evoluções. Ver `MVP.md` e `../architecture/ARCHITECTURE.md`.
 - [D] API e backend como uma aplicação, monólito modular; frontend e Worker em containers separados; Agent na rede da detentora; PostgreSQL/PostGIS central compartilhado entre API e Worker; sem broker externo no MVP.
 - [D] Stack e arquitetura interna aprovadas conceitualmente: ver `../architecture/STACK.md` e `../architecture/ARCHITECTURE.md`.
-- [P] DbContext por módulo, autenticação/sessões, MediatR, protocolo do Agent, fornecedor de mapa-base/geocodificação, regras operacionais ainda abertas e hospedagem definitiva.
+- [D] Um `AxisDbContext` compartilhado no MVP; schemas por módulo serão introduzidos conforme necessário, com migrations centralizadas e uma tabela de histórico. Migrations são aplicadas explicitamente, não durante a inicialização normal; schemas não são fronteiras de tenancy.
+- [P] Autenticação/sessões, MediatR, protocolo do Agent, fornecedor de mapa-base/geocodificação, regras operacionais ainda abertas e hospedagem definitiva.
 - [D] A preparação local pode avançar sem esperar o financeiro. Não implantar nem interagir com equipamentos, dados ou serviços reais sem autorização expressa; a aprovação de Jeremias continua não confirmada.
 
 ## 13. Pendências prioritárias por funcionalidade
